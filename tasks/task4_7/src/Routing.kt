@@ -13,6 +13,11 @@ fun Application.configureRouting() {
 
         // Add route to handle POST requests containing form data
 
+//        post() {
+//            val params = call.recieveParameters()
+//            val numDice = params["num_dice"]?.toInt() ?: 6
+//        }
+
         // Add route to handle GET requests for URLs like /roll/3d8
     }
 }
