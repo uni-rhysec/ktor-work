@@ -13,11 +13,35 @@ fun Application.configureRouting() {
 
         // Add route to handle POST requests containing form data
 
-//        post() {
-//            val params = call.recieveParameters()
-//            val numDice = params["num_dice"]?.toInt() ?: 6
-//        }
+        post("/roll") {
+            val params = call.receiveParameters()
+            val numDice = params["num_dice"]?.toInt() ?: 1
+            val dieSides = params["die_sides"]?.toInt() ?: 6
+
+            val roll = DiceRoll(numDice, dieSides)
+
+            val context = mapOf("roll" to roll)
+
+            call.respondTemplate("result.peb", context)
+        }
 
         // Add route to handle GET requests for URLs like /roll/3d8
+
+        get("/roll/{num_dice}/{die_sides}") {
+            val numDice = call.parameters["num_dice"]!!.toInt()
+            val dieSides = call.parameters["die_sides"]!!.toInt()
+
+            val roll = DiceRoll(numDice, dieSides)
+
+            val context = mapOf("roll" to roll)
+
+            call.respondTemplate("result.peb", context)
+        }
+
+
+
+
+
+
     }
 }
