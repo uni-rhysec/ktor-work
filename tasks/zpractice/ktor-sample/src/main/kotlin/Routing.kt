@@ -6,12 +6,13 @@ import io.ktor.server.routing.*
 
 fun Application.configureRouting() {
     routing {
+        //staticResources("/static","static")
         get("/") {
             call.respondText(text= """
             <html>
                 <head>
                     <title>Ktor Practice</title>
-                    <link rel = "stylesheet" href = "/static/styles.css">
+                    <link rel = "stylesheet" href = "src/main/static/styles.css">
                 </head>
                 <body>
                     <p>Hello, World!</p>
