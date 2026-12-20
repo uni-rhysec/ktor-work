@@ -1,0 +1,6 @@
+{% extends "base.peb" %}
+{% block "main" %}
+    <h1>1-2-3 Snack Viewer</h1>
+    <h2>1-2-3 Snack ~ #{{ puzzle }}</h2>
+    <iframe style="height: 90vh; width: 100%;" src="https://crosshare.org/embed/{{ ID }}/DesvlmCSnuZIteUABnmd4RRf5Ci1" frameborder="0" allowfullscreen="true" allowtransparency="true" allow="clipboard-write *"></iframe>
+{% endblock %}
