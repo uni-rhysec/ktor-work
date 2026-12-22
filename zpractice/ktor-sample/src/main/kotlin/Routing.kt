@@ -20,13 +20,15 @@ fun Application.configureRouting() {
             ?: error("Missing resource: static/1-2-3_ids.json")
 
         val puzzleIds: Map<String, String> = Json.decodeFromString(idsJson)
+        val puzzleLimit = puzzleIds.size
 
 
         get("/") {
-            call.respondTemplate("main.peb",emptyMap())
+            call.respondTemplate("main.peb",
+                mapOf("max" to puzzleLimit, "default" to 1))
         }
-        get("/view/{puzzle}") {
-            val puzzleIndex = call.parameters["puzzle"]
+        get("/view") {
+            val puzzleIndex = call.request.queryParameters["puzzle"]
             val puzzleId = puzzleIndex?.let { puzzleIds[it] }
 
             if (puzzleIndex == null || puzzleId == null) {
@@ -35,7 +37,7 @@ fun Application.configureRouting() {
             }
 
             call.respondTemplate("puzzle_viewer.peb",
-                mapOf("puzzle" to puzzleIndex, "ID" to puzzleId) as Map<String, Any>
+                mapOf("puzzle" to puzzleIndex.toInt(), "ID" to puzzleId, "max" to puzzleLimit, "default" to puzzleIndex.toInt()) as Map<String, Any>
             )
         }
     }

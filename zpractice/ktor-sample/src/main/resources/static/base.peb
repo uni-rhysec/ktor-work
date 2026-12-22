@@ -4,10 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.green.min.css">
-  <title>{% block title %}Ktor Practice{% endblock %}</title>
+  <link rel="stylesheet" href="static/styles.css">
+  <title>{% block title %}1-2-3 Snack Viewer{% endblock %}</title>
 </head>
 <body>
+<h1 class="title">1-2-3 Snack Viewer</h1>
 <main class="container">
 {% block main %}{% endblock %}
 </main>

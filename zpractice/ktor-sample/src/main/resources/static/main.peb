@@ -1,5 +1,20 @@
 {% extends "base.peb" %}
 {% block "main" %}
-    <h1>Home Page</h1>
-    <img src="static/bird.jpeg" alt="marigold, caption 'i need dietitian'">
+
+<div class="div_number_input">
+    <label for="puzzle" class="input_label">Enter puzzle number</label>
+    <div class="div_div_number_input">
+        {% block prev_arrow %}{% endblock %}
+        <form action="/view" method="get">
+            <div>
+                <input type="number" id="puzzle" name="puzzle" min="1" max="{{ max }}" value="{{ default }}"
+                       class="number_input">
+                <input type="submit" class="submit_button" value="↳">
+            </div>
+        </form>
+        {% block next_arrow %}{% endblock %}
+    </div>
+</div>
+
+    {% block viewer %}{% endblock %}
 {% endblock %}

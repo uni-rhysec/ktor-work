@@ -1,6 +1,28 @@
-{% extends "base.peb" %}
-{% block "main" %}
-    <h1>1-2-3 Snack Viewer</h1>
-    <h2>1-2-3 Snack ~ #{{ puzzle }}</h2>
-    <iframe style="height: 90vh; width: 100%;" src="https://crosshare.org/embed/{{ ID }}/DesvlmCSnuZIteUABnmd4RRf5Ci1" frameborder="0" allowfullscreen="true" allowtransparency="true" allow="clipboard-write *"></iframe>
+{% extends "main.peb" %}
+{% block viewer %}
+    <h2 class="title">1-2-3 Snack ~ #{{ puzzle }}</h2>
+    <div class="crosshare_embed">
+        <iframe style="height: 90vh; width: 80%;" src="https://crosshare.org/embed/{{ ID }}/DesvlmCSnuZIteUABnmd4RRf5Ci1" frameborder="0" allowfullscreen="true" allowtransparency="true" allow="clipboard-write *"></iframe>
+    </div>
+    <form action="/">
+        <input type="submit" value="↵" class="submit_button">
+    </form>
+{% endblock %}
+
+{% block prev_arrow %}
+    {% if puzzle > 1 %}
+        <form action="/view" method="get">
+            <input type="hidden" name="puzzle" value="{{ puzzle - 1 }}">
+            <input type="submit" class="submit_button" value="-">
+        </form>
+    {% endif %}
+{% endblock %}
+
+{% block next_arrow %}
+    {% if puzzle < max %}
+        <form action="/view" method="get">
+            <input type="hidden" name="puzzle" value="{{ puzzle + 1 }}">
+            <input type="submit" class="submit_button" value="+">
+        </form>
+    {% endif %}
 {% endblock %}

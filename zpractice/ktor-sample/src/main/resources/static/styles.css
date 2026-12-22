@@ -1,10 +1,52 @@
-p::first-letter {
-  font-size: 1.5em;
-  color: greenyellow;
+.title {
+  text-align: center;
+  color: #A30262;
+  font-family: "Comic Sans MS";
+  font-size: 2em
 }
 
-li {
-  font-weight: bold;
-  font-family: Helvetica;
-  font-size: 1.5em;
+.input_label {
+  text-align: center;
+  color: #D52D00;
+  font-family: "Comic Sans MS";
+  font-size: 1.5em
 }
+
+.number_input {
+  color: #A30262;
+  border: solid;
+  border-radius: 4px;
+  font-size: 2em;
+  width: 6em;
+}
+.submit_button {
+  color: #A30262;
+  border: solid;
+  border-radius: 4px;
+  font-size: 2em;
+  width: 40px;
+  height: 40px;
+}
+
+.submit_button:hover {
+  cursor: pointer;
+}
+
+.div_number_input {
+  display: inline-grid;
+  justify-content: center;
+  width: 100%;
+}
+
+.div_div_number_input {
+  display: inline-flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.crosshare_embed {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
